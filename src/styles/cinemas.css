@@ -1,0 +1,238 @@
+/* ===================== CINEMAS PAGE ===================== */
+
+.cinemas-page {
+  background: var(--bg-primary);
+  min-height: 100vh;
+}
+
+/* Hero */
+.cinemas-hero {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 40px;
+  overflow: hidden;
+}
+.cinemas-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a1a2e 0%, #0B0F1A 60%);
+}
+.cinemas-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(59, 130, 246, 0.12) 0%, transparent 60%);
+}
+.cinemas-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.cinemas-hero-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3B82F6;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.cinemas-hero-title {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.cinemas-hero-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Filters */
+.cinemas-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 36px 0 16px;
+}
+.cinemas-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  min-width: 220px;
+  transition: border-color 0.3s;
+}
+.cinemas-search:focus-within { border-color: #3B82F6; }
+.cinemas-search svg { color: var(--text-muted); flex-shrink: 0; }
+.cinemas-search-input {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+}
+.cinemas-search-input::placeholder { color: var(--text-muted); }
+
+.city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.city-chip {
+  padding: 7px 16px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.city-chip:hover { border-color: var(--border-light); color: var(--text-primary); }
+.city-chip--active {
+  background: rgba(59,130,246,0.12);
+  border-color: rgba(59,130,246,0.4);
+  color: #3B82F6;
+}
+
+.cinemas-count {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Grid */
+.cinemas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  padding-bottom: 60px;
+}
+
+.cinema-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+}
+.cinema-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  border-color: var(--border-light);
+}
+
+.cinema-card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 18px 14px;
+  border-top: 3px solid var(--color-red);
+}
+.cinema-card__brand {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+.cinema-card__header { flex: 1; min-width: 0; }
+.cinema-card__name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.cinema-card__city {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cinema-card__address {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 0 18px 14px;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border-color);
+}
+.cinema-card__address svg { flex-shrink: 0; margin-top: 2px; color: var(--text-muted); }
+
+.cinema-card__stats {
+  display: flex;
+  gap: 0;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+.cinema-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.cinema-stat + .cinema-stat {
+  border-left: 1px solid var(--border-color);
+}
+.cinema-stat__value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.cinema-stat__label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.cinema-card__facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 18px;
+}
+.facility-tag {
+  padding: 3px 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.cinema-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 18px;
+  gap: 10px;
+}
+.cinema-card__book-btn { flex-shrink: 0; }
+.cinema-card__phone { font-size: 12px; color: var(--text-muted); }
+
+@media (max-width: 768px) {
+  .cinemas-hero-title { font-size: 28px; }
+  .cinemas-hero { height: 180px; }
+  .cinemas-grid { grid-template-columns: 1fr; }
+  .cinemas-filters { flex-direction: column; align-items: stretch; }
+}
